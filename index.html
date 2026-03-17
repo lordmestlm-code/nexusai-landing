@@ -3,228 +3,1018 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NexusAI - AI-Powered Automation</title>
+    <title>NexusAI - AI-Powered Automation for Every Decision</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #FFFFFF;
+            --bg-secondary: #F5F5F5;
+            --text-primary: #000000;
+            --text-secondary: #1a1a1a;
+            --text-muted: #666666;
+            --accent: #000000;
+            --border: #E5E5E5;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-cta {
+            padding: 0.6rem 1.25rem;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .nav-cta:hover {
+            opacity: 0.85;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 2rem 4rem;
+            position: relative;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .hero-headline {
+            font-size: clamp(3rem, 6vw, 5.5rem);
+            font-weight: 700;
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-headline span {
+            display: block;
+        }
+
+        .hero-subtext {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 500px;
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: var(--accent);
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            border-radius: 4px;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        .hero-image {
+            position: relative;
+            height: 500px;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(0,0,0,0.03) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-image-placeholder {
+            font-size: 4rem;
+            opacity: 0.2;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 500;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-8px); }
+        }
+
+        .scroll-indicator svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Cards Section */
+        .cards-section {
+            padding: 6rem 0;
+            background: var(--bg-secondary);
+        }
+
+        .cards-header {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .cards-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .see-all {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .cards-scroll-container {
+            overflow-x: auto;
+            padding: 0 2rem;
+            scrollbar-width: none;
+        }
+
+        .cards-scroll-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .cards-wrapper {
+            display: flex;
+            gap: 1.5rem;
+            padding-bottom: 1rem;
+        }
+
+        .card {
+            flex: 0 0 380px;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+
+        .card-image {
+            height: 220px;
+            background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .card-category {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            padding: 0.35rem 0.75rem;
+            background: white;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-arrow {
+            font-size: 1.5rem;
+            transition: transform 0.2s;
+        }
+
+        .card:hover .card-arrow {
+            transform: translateX(4px);
+        }
+
+        /* Platform Section */
+        .platform-section {
+            padding: 8rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .platform-header {
+            margin-bottom: 4rem;
+        }
+
+        .platform-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .platform-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .platform-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .platform-item {
+            display: grid;
+            grid-template-columns: 100px 1fr 2fr;
+            gap: 2rem;
+            padding: 2.5rem 0;
+            border-bottom: 1px solid var(--border);
+            align-items: start;
+            transition: background 0.2s;
+        }
+
+        .platform-item:hover {
+            background: var(--bg-secondary);
+            margin: 0 -2rem;
+            padding-left: 2rem;
+            padding-right: 2rem;
+        }
+
+        .platform-number {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            font-family: monospace;
+        }
+
+        .platform-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .platform-desc {
+            font-size: 1rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            padding: 6rem 0;
+            background: var(--bg-secondary);
+            overflow: hidden;
+        }
+
+        .testimonials-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 0 2rem;
+        }
+
+        .testimonials-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+        }
+
+        .testimonials-track {
+            display: flex;
+            gap: 2rem;
+            animation: scroll 40s linear infinite;
+            width: max-content;
+        }
+
+        .testimonials-track:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .testimonial {
+            flex: 0 0 500px;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .testimonial-company {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-quote {
+            font-size: 1.25rem;
+            line-height: 1.5;
+            color: var(--text-primary);
+            font-weight: 400;
+        }
+
+        .testimonial-quote::before {
+            content: '"';
+        }
+
+        .testimonial-quote::after {
+            content: '"';
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 8rem 2rem;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .cta-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .cta-btn-primary {
+            background: var(--accent);
+            color: white;
+            border: none;
+        }
+
+        .cta-btn-primary:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .cta-btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .cta-btn-secondary:hover {
+            border-color: var(--text-primary);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-secondary);
+            padding: 4rem 2rem 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr repeat(3, 1fr);
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .footer-tagline {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            max-width: 300px;
+        }
+
+        .footer-column h4 {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1.25rem;
+            color: var(--text-muted);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-copyright {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-social a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .footer-social a:hover {
+            color: var(--text-primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .hero-image {
+                height: 350px;
+            }
+
+            .platform-item {
+                grid-template-columns: 60px 1fr;
+                gap: 1rem;
+            }
+
+            .platform-desc {
+                grid-column: 1 / -1;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding-top: 6rem;
+            }
+
+            .hero-headline {
+                font-size: 2.5rem;
+            }
+
+            .card {
+                flex: 0 0 300px;
+            }
+
+            .testimonial {
+                flex: 0 0 350px;
+                padding: 1.5rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
 </head>
 <body>
     <!-- Navigation -->
-    <nav class="navbar" id="navbar">
+    <nav>
         <div class="nav-container">
-            <a href="#" class="nav-logo">
-                <span class="logo-icon">◆</span>
-                <span class="logo-text">NexusAI</span>
-            </a>
+            <div class="logo">NexusAI</div>
             <ul class="nav-links">
-                <li><a href="#features">Features</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <li><a href="#" class="nav-cta">Get Started</a></li>
+                <li><a href="#platform">Platform</a></li>
+                <li><a href="#solutions">Solutions</a></li>
+                <li><a href="#customers">Customers</a></li>
+                <li><a href="#resources">Resources</a></li>
             </ul>
-            <button class="mobile-menu-toggle" aria-label="Toggle menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+            <button class="nav-cta">Get Started</button>
         </div>
     </nav>
 
     <!-- Hero Section -->
     <section class="hero">
-        <div class="hero-background">
-            <div class="gradient-sphere sphere-1"></div>
-            <div class="gradient-sphere sphere-2"></div>
-            <div class="gradient-sphere sphere-3"></div>
-        </div>
-        <div class="hero-content">
-            <div class="hero-badge fade-in">
-                <span class="badge-dot"></span>
-                <span>Now in Enterprise Beta</span>
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-headline">
+                    <span>AI-Powered</span>
+                    <span>Automation</span>
+                    <span>for</span>
+                    <span>Every</span>
+                    <span>Decision</span>
+                </h1>
+                <p class="hero-subtext">Transform your enterprise with intelligent automation. NexusAI combines cutting-edge AI with seamless integration to power the decisions that matter most.</p>
+                <a href="#platform" class="hero-cta">
+                    Explore Platform
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
             </div>
-            <h1 class="hero-title fade-in delay-1">
-                AI-Powered<br>Automation
-            </h1>
-            <p class="hero-subtitle fade-in delay-2">
-                Transform your workflows with intelligent automation. 
-                NexusAI brings the power of machine learning to every corner 
-                of your enterprise, turning data into decisions.
-            </p>
-            <div class="hero-cta fade-in delay-3">
-                <a href="#" class="btn btn-primary">Get Started</a>
-                <a href="#features" class="btn btn-secondary">Learn More</a>
+            <div class="hero-image">
+                <div class="hero-image-placeholder">◈</div>
             </div>
         </div>
-        <div class="hero-stats">
-            <div class="stat fade-in delay-4">
-                <span class="stat-number">500+</span>
-                <span class="stat-label">Enterprise Clients</span>
+        <div class="scroll-indicator">
+            <span>Scroll to Explore</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M19 12l-7 7-7-7"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Cards Section -->
+    <section class="cards-section" id="solutions">
+        <div class="cards-header">
+            <div>
+                <div class="cards-title">Featured Solutions</div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active">All</button>
+                    <button class="filter-btn">ShipOS</button>
+                    <button class="filter-btn">Warp Speed</button>
+                    <button class="filter-btn">Systems Migration</button>
+                    <button class="filter-btn">DevCon</button>
+                    <button class="filter-btn">AIPCon</button>
+                </div>
             </div>
-            <div class="stat fade-in delay-4">
-                <span class="stat-number">99.9%</span>
-                <span class="stat-label">Uptime SLA</span>
-            </div>
-            <div class="stat fade-in delay-4">
-                <span class="stat-number">10B+</span>
-                <span class="stat-label">Processes Automated</span>
+            <a href="#" class="see-all">See All →</a>
+        </div>
+        <div class="cards-scroll-container">
+            <div class="cards-wrapper">
+                <div class="card">
+                    <div class="card-image">
+                        <span class="card-category">ShipOS</span>
+                        <span style="font-size: 3rem; opacity: 0.3;">◉</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title">
+                            Supply Chain Intelligence
+                            <span class="card-arrow">→</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-image">
+                        <span class="card-category">Warp Speed</span>
+                        <span style="font-size: 3rem; opacity: 0.3;">◈</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title">
+                            Real-Time Data Processing
+                            <span class="card-arrow">→</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-image">
+                        <span class="card-category">Systems Migration</span>
+                        <span style="font-size: 3rem; opacity: 0.3;">◆</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title">
+                            Legacy Modernization
+                            <span class="card-arrow">→</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-image">
+                        <span class="card-category">DevCon</span>
+                        <span style="font-size: 3rem; opacity: 0.3;">◇</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title">
+                            Developer Experience Platform
+                            <span class="card-arrow">→</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-image">
+                        <span class="card-category">AIPCon</span>
+                        <span style="font-size: 3rem; opacity: 0.3;">◊</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title">
+                            AI Governance & Control
+                            <span class="card-arrow">→</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-image">
+                        <span class="card-category">ShipOS</span>
+                        <span style="font-size: 3rem; opacity: 0.3;">○</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title">
+                            Logistics Optimization
+                            <span class="card-arrow">→</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Features Section -->
-    <section class="features" id="features">
-        <div class="section-container">
-            <div class="section-header">
-                <span class="section-tag">Capabilities</span>
-                <h2 class="section-title">Built for Scale</h2>
-                <p class="section-description">
-                    Enterprise-grade AI infrastructure that adapts to your needs
-                </p>
+    <!-- Platform Section -->
+    <section class="platform-section" id="platform">
+        <div class="platform-header">
+            <div class="platform-label">Our Platform</div>
+            <h2 class="platform-title">Built for enterprise scale</h2>
+        </div>
+        <div class="platform-grid">
+            <div class="platform-item">
+                <div class="platform-number">/0.1</div>
+                <div class="platform-name">Nexus Core</div>
+                <div class="platform-desc">The foundational AI engine that powers all NexusAI applications. Built on distributed architecture for infinite scalability and 99.99% uptime.</div>
             </div>
-            <div class="features-grid">
-                <div class="feature-card slide-up">
-                    <div class="feature-icon">
-                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M16 4L4 10V22L16 28L28 22V10L16 4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-                            <path d="M16 16L4 10" stroke="currentColor" stroke-width="2"/>
-                            <path d="M16 16V28" stroke="currentColor" stroke-width="2"/>
-                            <path d="M16 16L28 10" stroke="currentColor" stroke-width="2"/>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Intelligent Automation</h3>
-                    <p class="feature-description">
-                        Self-learning workflows that optimize in real-time. 
-                        Reduce manual tasks by up to 80% with adaptive AI.
-                    </p>
-                </div>
-                <div class="feature-card slide-up">
-                    <div class="feature-icon">
-                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="2"/>
-                            <path d="M16 8V16L22 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Data Insights</h3>
-                    <p class="feature-description">
-                        Uncover patterns hidden in your data. Predictive 
-                        analytics that inform strategic decisions.
-                    </p>
-                </div>
-                <div class="feature-card slide-up">
-                    <div class="feature-icon">
-                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="6" y="6" width="20" height="20" rx="4" stroke="currentColor" stroke-width="2"/>
-                            <path d="M12 16L15 19L20 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Seamless Integration</h3>
-                    <p class="feature-description">
-                        Connect with 500+ enterprise tools. RESTful APIs 
-                        and native SDKs for rapid deployment.
-                    </p>
-                </div>
-                <div class="feature-card slide-up">
-                    <div class="feature-icon">
-                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M16 4C10 4 6 8 6 14V20L4 24H28L26 20V14C26 8 22 4 16 4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-                            <path d="M12 28C12 29.1 12.9 30 14 30H18C19.1 30 20 29.1 20 28" stroke="currentColor" stroke-width="2"/>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Enterprise Security</h3>
-                    <p class="feature-description">
-                        SOC 2 Type II certified with end-to-end encryption. 
-                        Your data never leaves your control.
-                    </p>
-                </div>
+            <div class="platform-item">
+                <div class="platform-number">/0.2</div>
+                <div class="platform-name">Data Fabric</div>
+                <div class="platform-desc">Unified data layer that connects disparate systems in real-time. Eliminate data silos and enable true cross-functional intelligence.</div>
+            </div>
+            <div class="platform-item">
+                <div class="platform-number">/0.3</div>
+                <div class="platform-name">Decision Engine</div>
+                <div class="platform-desc">Advanced analytics and ML models that transform raw data into actionable insights. Make faster, more informed decisions.</div>
+            </div>
+            <div class="platform-item">
+                <div class="platform-number">/0.4</div>
+                <div class="platform-name">Integration Hub</div>
+                <div class="platform-desc">Connect to 500+ enterprise systems out of the box. Custom connectors built in days, not months.</div>
+            </div>
+            <div class="platform-item">
+                <div class="platform-number">/0.5</div>
+                <div class="platform-name">Security Shield</div>
+                <div class="platform-desc">Enterprise-grade security with SOC 2 Type II, GDPR, and HIPAA compliance. Your data never leaves your control.</div>
             </div>
         </div>
     </section>
 
-    <!-- Trust Signals -->
-    <section class="trust" id="about">
-        <div class="section-container">
-            <div class="trust-header">
-                <span class="section-tag">Trusted By</span>
+    <!-- Testimonials Section -->
+    <section class="testimonials-section" id="customers">
+        <div class="testimonials-header">
+            <div class="testimonials-label">Customer Stories</div>
+        </div>
+        <div class="testimonials-track">
+            <div class="testimonial">
+                <div class="testimonial-company">FORTUNE 500 MANUFACTURER</div>
+                <div class="testimonial-quote">NexusAI reduced our supply chain decision time from weeks to hours. The ROI was evident within the first quarter.</div>
             </div>
-            <div class="trust-logos">
-                <div class="logo-item">Acme Corp</div>
-                <div class="logo-item">Globex</div>
-                <div class="logo-item">Soylent</div>
-                <div class="logo-item">Initech</div>
-                <div class="logo-item">Massive</div>
+            <div class="testimonial">
+                <div class="testimonial-company">GLOBAL HEALTHCARE SYSTEM</div>
+                <div class="testimonial-quote">We processed 10 years of patient data in days. The insights we uncovered are transforming how we deliver care.</div>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial-company">LEADING FINANCIAL SERVICES</div>
+                <div class="testimonial-quote">Risk assessment that used to take days now happens in real-time. NexusAI is now core to our operations.</div>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial-company">ENERGY SECTOR GIANT</div>
+                <div class="testimonial-quote">Predictive maintenance powered by NexusAI has reduced downtime by 40%. The platform pays for itself.</div>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial-company">TECH UNICORN</div>
+                <div class="testimonial-quote">We scaled from 10 to 10,000 automated decisions per second without missing a beat. NexusAI just works.</div>
+            </div>
+            <!-- Duplicate for infinite scroll -->
+            <div class="testimonial">
+                <div class="testimonial-company">FORTUNE 500 MANUFACTURER</div>
+                <div class="testimonial-quote">NexusAI reduced our supply chain decision time from weeks to hours. The ROI was evident within the first quarter.</div>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial-company">GLOBAL HEALTHCARE SYSTEM</div>
+                <div class="testimonial-quote">We processed 10 years of patient data in days. The insights we uncovered are transforming how we deliver care.</div>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial-company">LEADING FINANCIAL SERVICES</div>
+                <div class="testimonial-quote">Risk assessment that used to take days now happens in real-time. NexusAI is now core to our operations.</div>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial-company">ENERGY SECTOR GIANT</div>
+                <div class="testimonial-quote">Predictive maintenance powered by NexusAI has reduced downtime by 40%. The platform pays for itself.</div>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial-company">TECH UNICORN</div>
+                <div class="testimonial-quote">We scaled from 10 to 10,000 automated decisions per second without missing a beat. NexusAI just works.</div>
             </div>
         </div>
     </section>
 
     <!-- CTA Section -->
-    <section class="cta-section" id="contact">
-        <div class="section-container">
-            <div class="cta-content">
-                <h2 class="cta-title">Ready to Transform?</h2>
-                <p class="cta-description">
-                    Join hundreds of enterprises already automating 
-                    their future with NexusAI.
-                </p>
-                <div class="cta-buttons">
-                    <a href="#" class="btn btn-primary btn-large">Start Free Trial</a>
-                    <a href="#" class="btn btn-outline btn-large">Contact Sales</a>
-                </div>
-            </div>
+    <section class="cta-section">
+        <h2 class="cta-title">Ready to transform your enterprise?</h2>
+        <p class="cta-subtitle">Join hundreds of organizations already using NexusAI to power their most critical decisions.</p>
+        <div class="cta-buttons">
+            <a href="#" class="cta-btn cta-btn-primary">
+                Request a Demo
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+            <a href="#" class="cta-btn cta-btn-secondary">
+                Start Building
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="footer">
-        <div class="section-container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <a href="#" class="nav-logo">
-                        <span class="logo-icon">◆</span>
-                        <span class="logo-text">NexusAI</span>
-                    </a>
-                    <p class="footer-tagline">Transforming workflows with AI</p>
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">NexusAI</div>
+                    <p class="footer-tagline">AI-powered automation for the world's most important decisions.</p>
                 </div>
-                <div class="footer-links">
-                    <div class="footer-column">
-                        <h4>Product</h4>
-                        <ul>
-                            <li><a href="#">Features</a></li>
-                            <li><a href="#">Pricing</a></li>
-                            <li><a href="#">Integrations</a></li>
-                            <li><a href="#">Changelog</a></li>
-                        </ul>
-                    </div>
-                    <div class="footer-column">
-                        <h4>Company</h4>
-                        <ul>
-                            <li><a href="#">About</a></li>
-                            <li><a href="#">Careers</a></li>
-                            <li><a href="#">Blog</a></li>
-                            <li><a href="#">Press</a></li>
-                        </ul>
-                    </div>
-                    <div class="footer-column">
-                        <h4>Resources</h4>
-                        <ul>
-                            <li><a href="#">Documentation</a></li>
-                            <li><a href="#">API Reference</a></li>
-                            <li><a href="#">Support</a></li>
-                            <li><a href="#">Status</a></li>
-                        </ul>
-                    </div>
+                <div class="footer-column">
+                    <h4>Product</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Platform</a></li>
+                        <li><a href="#">Solutions</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Security</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">API Reference</a></li>
+                        <li><a href="#">Case Studies</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Partners</a></li>
+                    </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2024 NexusAI. All rights reserved.</p>
-                <div class="footer-legal">
-                    <a href="#">Privacy Policy</a>
-                    <a href="#">Terms of Service</a>
+                <div class="footer-copyright">© 2025 NexusAI. All rights reserved.</div>
+                <div class="footer-social">
+                    <a href="#">Twitter</a>
+                    <a href="#">LinkedIn</a>
+                    <a href="#">GitHub</a>
+                    <a href="#">YouTube</a>
                 </div>
             </div>
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script>
+        // Filter buttons functionality
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Hide scroll indicator on scroll
+        const scrollIndicator = document.querySelector('.scroll-indicator');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                scrollIndicator.style.opacity = '0';
+            } else {
+                scrollIndicator.style.opacity = '1';
+            }
+        });
+    </script>
 </body>
 </html>
